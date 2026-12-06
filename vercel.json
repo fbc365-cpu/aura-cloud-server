@@ -1,0 +1,19 @@
+{
+  "functions": {
+    "api/build-pack.js": {
+      "maxDuration": 60
+    },
+    "api/generate.js": {
+      "maxDuration": 30
+    },
+    "api/test-sample.js": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/audio/:file",
+      "destination": "/api/audio?file=:file"
+    }
+  ]
+}

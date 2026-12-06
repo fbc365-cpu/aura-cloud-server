@@ -1,0 +1,11 @@
+{
+  "name": "aura-cloud-server",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AURA Unified Cloud Server: Remote Customer Account Control + ElevenLabs Voice Factory & Offline ZIP Pack",
+  "dependencies": {
+    "@vercel/blob": "^1.1.1",
+    "jszip": "^3.10.1"
+  }
+}
