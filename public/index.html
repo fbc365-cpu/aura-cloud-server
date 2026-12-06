@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA Cloud Server</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 28px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+    h1 { margin: 0 0 8px; font-size: 22px; color: #34d399; }
+    p { color: #cbd5e1; font-size: 14px; line-height: 1.6; }
+    .stat {
+      background: #0f172a;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+    .val { font-weight: 700; color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>AURA Cloud Server ✅</h1>
+    <p>سيرفر التحكم في الحسابات والأصوات البشرية شغال بنجاح. انسخ رابط هذه الصفحة وابعته لربطه بتطبيق AURA.</p>
+    <div class="stat"><span>حالة السيرفر:</span><span class="val" id="srv">جاري الفحص...</span></div>
+    <div class="stat"><span>حزمة الأصوات الأوفلاين:</span><span class="val" id="st">-</span></div>
+    <div class="stat"><span>عدد الملفات في الحزمة:</span><span class="val" id="cnt">-</span></div>
+  </div>
+  <script>
+    fetch('/api/status')
+      .then(r => r.json())
+      .then(d => {
+        if (!d.ok) throw new Error(d.error || 'err');
+        document.getElementById('srv').textContent = 'متصل وجاهز 🟢';
+        document.getElementById('st').textContent = d.ready ? ('جاهزة (v' + d.version + ') ✅') : 'في انتظار التوليد ⏳';
+        document.getElementById('cnt').textContent = (d.fileCount || 0) + ' ملف MP3';
+      })
+      .catch(() => {
+        document.getElementById('srv').textContent = 'تأكد من ربط Vercel Blob ⚠️';
+      });
+  </script>
+</body>
+</html>
